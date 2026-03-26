@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-saffron-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-saffron-600 focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border-2 border-trigreen-500 px-6 py-3 text-sm font-semibold text-trigreen-500 transition-all hover:bg-trigreen-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-trigreen-500 focus:ring-offset-2;
+  }
+
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .badge-saffron {
+    @apply badge bg-saffron-100 text-saffron-700 dark:bg-saffron-900/30 dark:text-saffron-400;
+  }
+
+  .badge-green {
+    @apply badge bg-trigreen-100 text-trigreen-700 dark:bg-trigreen-900/30 dark:text-trigreen-400;
+  }
+
+  .badge-navy {
+    @apply badge bg-navy-100 text-navy-700 dark:bg-navy-900/30 dark:text-blue-400;
+  }
+
+  .gradient-border-top {
+    @apply border-t-4;
+    border-image: linear-gradient(to right, #FF9933, #FFFFFF, #138808) 1;
+  }
+
+  .article-content h2 {
+    @apply mb-3 mt-8 text-2xl font-bold text-gray-900 dark:text-white;
+  }
+
+  .article-content h3 {
+    @apply mb-2 mt-6 text-xl font-semibold text-gray-800 dark:text-gray-200;
+  }
+
+  .article-content p {
+    @apply mb-4 leading-relaxed text-gray-700 dark:text-gray-300;
+  }
+
+  .article-content ul, .article-content ol {
+    @apply mb-4 ml-6 space-y-2;
+  }
+
+  .article-content li {
+    @apply text-gray-700 dark:text-gray-300;
+  }
+
+  .article-content ul li {
+    @apply list-disc;
+  }
+
+  .article-content ol li {
+    @apply list-decimal;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-saffron-500 via-navy-500 to-trigreen-500 bg-clip-text text-transparent;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

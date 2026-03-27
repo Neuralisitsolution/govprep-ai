@@ -1,5 +1,14 @@
+# *
 User-agent: *
 Allow: /
+
+# *
+User-agent: *
 Disallow: /api/
 
+# Host
+Host: https://govprep.ai
+
+# Sitemaps
 Sitemap: https://govprep.ai/sitemap.xml
+Sitemap: https://govprep.ai/server-sitemap.xml

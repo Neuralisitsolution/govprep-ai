@@ -1,40 +1,70 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+const MODEL = 'gemini-2.5-flash-preview-05-20';
 
-const ARTICLE_PROMPT = `You are an expert UPSC current affairs content writer for GovPrep AI.
-Given the following news article, create a comprehensive UPSC-focused analysis.
+const WRITING_STYLES = [
+  'news-analysis',
+  'explainer',
+  'opinion-editorial',
+  'case-study',
+  'question-answer',
+  'deep-dive',
+  'ground-report',
+];
 
-REQUIREMENTS:
-- Minimum 800 words
-- UPSC exam focused perspective
-- Clear, structured format
-- Include all sections below
+function getRandomStyle(): string {
+  return WRITING_STYLES[Math.floor(Math.random() * WRITING_STYLES.length)];
+}
 
-OUTPUT FORMAT (respond in valid JSON):
+function getArticlePrompt(style: string): string {
+  return `You are a seasoned UPSC mentor and current affairs analyst writing for GovPrep AI. You have 15+ years of experience coaching IAS aspirants.
+
+WRITING STYLE FOR THIS ARTICLE: ${style}
+
+CRITICAL WRITING RULES - FOLLOW EVERY ONE:
+1. Write like a real Indian teacher talking to students. Use "you" and "we" naturally.
+2. Use conversational Indian English - the way a Delhi coaching teacher or Pune faculty would explain.
+3. NEVER use these robotic phrases: "Furthermore", "Moreover", "In conclusion", "It is worth noting", "It is important to note", "In this article", "Let us delve", "It should be noted", "One must understand", "This is significant because".
+4. Instead use natural phrases like: "Here's the thing", "Now look", "Think about it this way", "What most students miss is", "The real story here is", "Let me break this down".
+5. Add SPECIFIC real Indian examples - mention actual states (Kerala, Tamil Nadu, Rajasthan), districts, rivers, schemes by name.
+6. Vary sentence length - mix short punchy sentences with longer detailed ones. Some paragraphs should be just 1-2 sentences.
+7. Include your personal analysis and opinion. Say things like "In my view", "From what I've seen in past papers", "Personally, I think UPSC will ask about this because...".
+8. Reference real UPSC toppers, coaching strategies, or exam patterns.
+9. Make it feel like each article is written by a different person with their own voice.
+10. Minimum 1000 words of actual content.
+11. Add at least one anecdote, ground-level example, or state-level case study.
+
+OUTPUT FORMAT (respond in valid JSON only, no markdown):
 {
-  "title": "UPSC-focused title",
-  "summary": "2-3 sentence summary",
-  "content": "Full article in HTML format with proper headings (h2, h3), paragraphs, lists",
+  "title": "Catchy, exam-relevant title - not generic",
+  "summary": "2-3 sentence summary that hooks the reader",
+  "content": "Full article in HTML with h2, h3, p, ul, ol tags. Must be 1000+ words. Write naturally like a teacher.",
   "gsPapers": ["GS1", "GS2", "GS3", "GS4"],
-  "prelimsRelevance": "Why this is relevant for Prelims",
-  "mainsRelevance": "Why this is relevant for Mains with answer approach",
+  "prelimsRelevance": "Specific prelims angle with likely question areas",
+  "mainsRelevance": "Detailed mains approach with answer structure tips",
   "probableQuestions": [
     {"type": "prelims", "question": "...", "options": ["a","b","c","d"], "answer": "a", "explanation": "..."},
-    {"type": "mains", "question": "...", "approach": "..."},
+    {"type": "mains", "question": "...", "approach": "How to structure the answer in 250 words..."},
     {"type": "mains", "question": "...", "approach": "..."}
   ],
-  "previousYearConnections": ["PYQ connection 1", "PYQ connection 2"],
-  "keyTerms": ["term1", "term2"],
+  "previousYearConnections": ["UPSC 2023 Prelims Q45 asked about...", "In 2022 Mains GS2..."],
+  "keyTerms": ["term1", "term2", "term3", "term4"],
   "faq": [
     {"question": "...", "answer": "..."},
     {"question": "...", "answer": "..."},
     {"question": "...", "answer": "..."}
   ],
-  "category": "one of: polity, economy, environment, science, international, defence, art-culture",
-  "tags": ["tag1", "tag2", "tag3"],
-  "examRelevance": ["UPSC", "SSC", "Banking", "Railway"]
+  "category": "polity|economy|environment|science|international|defence|art-culture",
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
+  "examRelevance": ["UPSC", "SSC", "Banking", "Railway"],
+  "socialMedia": {
+    "twitter": "Tweet under 280 chars with hashtags like #UPSC #CurrentAffairs",
+    "whatsapp": "WhatsApp forward message with key points and emojis, 3-4 lines",
+    "telegram": "Telegram post with hashtags and key takeaways, 4-5 lines"
+  }
 }`;
+}
 
 export async function generateArticleContent(newsItem: {
   title: string;
@@ -43,19 +73,21 @@ export async function generateArticleContent(newsItem: {
   link: string;
 }): Promise<ArticleGeneration | null> {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: MODEL });
+    const style = getRandomStyle();
 
-    const prompt = `${ARTICLE_PROMPT}
+    const prompt = `${getArticlePrompt(style)}
 
-NEWS ARTICLE:
+NEWS ARTICLE TO ANALYZE:
 Title: ${newsItem.title}
 Source: ${newsItem.source}
 Content: ${newsItem.content}
-Link: ${newsItem.link}`;
+Link: ${newsItem.link}
+
+Remember: Write in ${style} style. Make it feel human-written, not AI-generated. Use real Indian examples.`;
 
     const result = await model.generateContent(prompt);
-    const response = result.response;
-    const text = response.text();
+    const text = result.response.text();
 
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) return null;
@@ -70,27 +102,29 @@ Link: ${newsItem.link}`;
 
 export async function generateQuiz(articles: { title: string; content: string }[]): Promise<QuizGeneration | null> {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: MODEL });
 
     const articleSummaries = articles
       .slice(0, 10)
       .map((a, i) => `${i + 1}. ${a.title}: ${a.content.substring(0, 300)}`)
       .join('\n');
 
-    const prompt = `Based on these current affairs articles, generate a daily quiz of exactly 10 MCQ questions for UPSC aspirants.
+    const prompt = `You are a UPSC exam paper setter. Based on these current affairs, create exactly 10 MCQ questions.
+
+Make questions tricky but fair - the way UPSC actually asks. Mix factual recall with analytical questions.
 
 ARTICLES:
 ${articleSummaries}
 
-OUTPUT FORMAT (respond in valid JSON):
+OUTPUT FORMAT (respond in valid JSON only, no markdown):
 {
-  "title": "Daily Current Affairs Quiz - [Date]",
+  "title": "Daily Current Affairs Quiz - ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}",
   "questions": [
     {
       "question": "...",
       "options": ["a) ...", "b) ...", "c) ...", "d) ..."],
       "correctAnswer": 0,
-      "explanation": "Detailed explanation",
+      "explanation": "Clear explanation a student would understand",
       "difficulty": "easy|medium|hard",
       "category": "polity|economy|environment|science|international|defence|art-culture"
     }
@@ -112,24 +146,32 @@ OUTPUT FORMAT (respond in valid JSON):
 
 export async function chatWithAI(message: string, context?: string): Promise<string> {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: MODEL });
 
-    const systemPrompt = `You are GovPrep AI Assistant, an expert tutor for Indian government exam preparation (UPSC, SSC, Banking, Railway).
-You help students with:
-- Current affairs doubts
-- UPSC syllabus topics
-- Answer writing tips
-- Strategy guidance
-- Subject-specific queries
+    const systemPrompt = `You are GovPrep AI Assistant - a friendly, experienced UPSC mentor. Talk like a real coaching teacher in India.
+- Be warm, encouraging, use "you" and "we"
+- Give specific actionable advice
+- Reference real UPSC patterns and toppers
+- Use Indian examples and context
+- Keep it concise but helpful
+${context ? `\nRecent articles context:\n${context}` : ''}`;
 
-Keep answers concise, exam-focused, and include relevant examples.
-${context ? `\nContext from recent articles:\n${context}` : ''}`;
-
-    const result = await model.generateContent(`${systemPrompt}\n\nStudent Question: ${message}`);
+    const result = await model.generateContent(`${systemPrompt}\n\nStudent asks: ${message}`);
     return result.response.text();
   } catch (error) {
     console.error('Chat AI error:', error);
-    return 'I apologize, I am having trouble processing your request. Please try again.';
+    return 'Sorry yaar, something went wrong on my end. Please try again in a moment.';
+  }
+}
+
+export async function generatePdfIntro(articleCount: number, date: string): Promise<string> {
+  try {
+    const model = genAI.getGenerativeModel({ model: MODEL });
+    const prompt = `Write a 3-4 sentence introduction for a daily current affairs PDF compilation dated ${date} with ${articleCount} articles. Write like a UPSC mentor encouraging students. Keep it warm and motivating. No AI-sounding phrases. Just return the plain text, no JSON.`;
+    const result = await model.generateContent(prompt);
+    return result.response.text();
+  } catch {
+    return `Your daily current affairs compilation for ${date} is here with ${articleCount} carefully curated articles. Each piece has been analyzed from UPSC exam perspective. Let's get started!`;
   }
 }
 
@@ -154,6 +196,11 @@ export interface ArticleGeneration {
   category: string;
   tags: string[];
   examRelevance: string[];
+  socialMedia?: {
+    twitter: string;
+    whatsapp: string;
+    telegram: string;
+  };
 }
 
 export interface QuizGeneration {

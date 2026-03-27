@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { connectDB } from '@/lib/mongodb';
@@ -8,6 +10,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import AdBanner from '@/components/AdBanner';
 import AIChatBot from '@/components/AIChatBot';
 import ArticleCard from '@/components/ArticleCard';
+import SocialShareButtons from '@/components/SocialShareButtons';
 
 interface Props {
   params: { slug: string };
@@ -113,6 +116,9 @@ export default async function ArticlePage({ params }: Props) {
             <span>Source: {article.source}</span>
             <time dateTime={article.publishedAt}>{formattedDate}</time>
             <span>Quality Score: {article.qualityScore}/100</span>
+          </div>
+          <div className="mt-4">
+            <SocialShareButtons title={article.title} slug={article.slug} socialMedia={article.socialMedia} />
           </div>
         </header>
 

@@ -22,6 +22,11 @@ export interface IArticle extends Document {
   keyTerms: string[];
   faq: Array<{ question: string; answer: string }>;
   examRelevance: string[];
+  socialMedia?: {
+    twitter: string;
+    whatsapp: string;
+    telegram: string;
+  };
   source: string;
   sourceUrl: string;
   qualityScore: number;
@@ -62,6 +67,11 @@ const ArticleSchema = new Schema<IArticle>(
     keyTerms: [{ type: String }],
     faq: [{ question: String, answer: String }],
     examRelevance: [{ type: String }],
+    socialMedia: {
+      twitter: { type: String },
+      whatsapp: { type: String },
+      telegram: { type: String },
+    },
     source: { type: String, required: true },
     sourceUrl: { type: String },
     qualityScore: { type: Number, default: 0 },

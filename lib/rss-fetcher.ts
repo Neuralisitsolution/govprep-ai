@@ -3,7 +3,7 @@ import Parser from 'rss-parser';
 const parser = new Parser({
   timeout: 15000,
   headers: {
-    'User-Agent': 'GovPrep AI News Aggregator/1.0',
+    'User-Agent': 'Mozilla/5.0 (compatible; GovPrepAI/1.0)',
   },
 });
 
@@ -29,11 +29,6 @@ const RSS_FEEDS = [
     category: 'polity',
   },
   {
-    url: 'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3',
-    source: 'PIB',
-    category: 'polity',
-  },
-  {
     url: 'https://ddnews.gov.in/rss',
     source: 'DD News',
     category: 'polity',
@@ -44,9 +39,19 @@ const RSS_FEEDS = [
     category: 'economy',
   },
   {
-    url: 'https://www.downtoearth.org.in/rss/environment',
-    source: 'Down To Earth',
-    category: 'environment',
+    url: 'https://timesofindia.indiatimes.com/rssfeeds/1221656.cms',
+    source: 'Times of India',
+    category: 'polity',
+  },
+  {
+    url: 'https://feeds.feedburner.com/ndtvnews-india-news',
+    source: 'NDTV',
+    category: 'polity',
+  },
+  {
+    url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml',
+    source: 'Hindustan Times',
+    category: 'polity',
   },
 ];
 
@@ -79,29 +84,7 @@ export async function fetchAllFeeds(): Promise<FeedItem[]> {
     }
   }
 
-  // Sort by date, newest first
   allItems.sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
 
   return allItems;
-}
-
-export async function fetchFeedBySource(sourceUrl: string): Promise<FeedItem[]> {
-  const feed = RSS_FEEDS.find((f) => f.url === sourceUrl);
-  if (!feed) return [];
-
-  try {
-    const parsed = await parser.parseURL(feed.url);
-    return parsed.items.map((item) => ({
-      title: item.title || '',
-      content: item.contentSnippet || item.content || item.summary || '',
-      link: item.link || '',
-      pubDate: item.pubDate || new Date().toISOString(),
-      source: feed.source,
-      sourceUrl: feed.url,
-      category: feed.category,
-    }));
-  } catch (error) {
-    console.error(`Error fetching ${feed.source}:`, error);
-    return [];
-  }
 }

@@ -88,6 +88,7 @@ export async function GET(request: NextRequest) {
           keyTerms: generated.keyTerms,
           faq: generated.faq,
           examRelevance: generated.examRelevance,
+          socialMedia: generated.socialMedia,
           source: item.source,
           sourceUrl: item.link,
           qualityScore: quality.score,

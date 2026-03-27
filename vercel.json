@@ -15,6 +15,14 @@
     {
       "path": "/api/cron/generate-quiz",
       "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/cron/generate-pdf",
+      "schedule": "30 15 * * *"
+    },
+    {
+      "path": "/api/cron/send-digest",
+      "schedule": "30 1 * * *"
     }
   ]
 }

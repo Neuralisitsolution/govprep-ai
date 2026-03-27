@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import type { Metadata } from 'next';
 import { connectDB } from '@/lib/mongodb';
 import Article from '@/models/Article';

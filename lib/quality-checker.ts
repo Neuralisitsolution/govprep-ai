@@ -6,101 +6,137 @@ interface QualityResult {
   issues: string[];
 }
 
+const ROBOTIC_PHRASES = [
+  'furthermore',
+  'moreover',
+  'in conclusion',
+  'it is worth noting',
+  'it is important to note',
+  'it should be noted',
+  'in this article',
+  'let us delve',
+  'one must understand',
+  'this is significant because',
+  'it is imperative',
+  'it is crucial',
+  'needless to say',
+  'as we navigate',
+];
+
 export function checkArticleQuality(article: ArticleGeneration): QualityResult {
   const issues: string[] = [];
   let score = 100;
 
-  // Check content length (minimum 800 words)
-  const wordCount = article.content.replace(/<[^>]*>/g, '').split(/\s+/).length;
+  const plainText = article.content.replace(/<[^>]*>/g, '');
+  const wordCount = plainText.split(/\s+/).length;
+
+  // Content length (minimum 1000 words for human-like content)
   if (wordCount < 800) {
     score -= 20;
     issues.push(`Content too short: ${wordCount} words (minimum 800)`);
   } else if (wordCount < 1000) {
-    score -= 5;
+    score -= 8;
+    issues.push(`Content slightly short: ${wordCount} words (target 1000+)`);
   }
 
-  // Check title
-  if (!article.title || article.title.length < 10) {
-    score -= 10;
+  // Title quality
+  if (!article.title || article.title.length < 15) {
+    score -= 8;
     issues.push('Title is too short or missing');
   }
 
-  // Check summary
+  // Summary quality
   if (!article.summary || article.summary.length < 50) {
     score -= 5;
-    issues.push('Summary is too short or missing');
+    issues.push('Summary is too short');
   }
 
-  // Check GS Paper tagging
+  // GS Paper tagging
   if (!article.gsPapers || article.gsPapers.length === 0) {
-    score -= 10;
+    score -= 8;
     issues.push('No GS Paper tagging');
   }
 
-  // Check Prelims relevance
-  if (!article.prelimsRelevance || article.prelimsRelevance.length < 20) {
+  // Prelims/Mains relevance
+  if (!article.prelimsRelevance || article.prelimsRelevance.length < 30) {
     score -= 5;
-    issues.push('Prelims relevance section is inadequate');
+    issues.push('Prelims relevance inadequate');
+  }
+  if (!article.mainsRelevance || article.mainsRelevance.length < 30) {
+    score -= 5;
+    issues.push('Mains relevance inadequate');
   }
 
-  // Check Mains relevance
-  if (!article.mainsRelevance || article.mainsRelevance.length < 20) {
-    score -= 5;
-    issues.push('Mains relevance section is inadequate');
-  }
-
-  // Check probable questions (need at least 3)
+  // Probable questions (need 3+)
   if (!article.probableQuestions || article.probableQuestions.length < 3) {
-    score -= 10;
-    issues.push('Need at least 3 probable exam questions');
+    score -= 8;
+    issues.push('Need at least 3 probable questions');
   }
 
-  // Check PYQ connections
+  // PYQ connections
   if (!article.previousYearConnections || article.previousYearConnections.length === 0) {
-    score -= 5;
-    issues.push('No previous year question connections');
+    score -= 3;
+    issues.push('No PYQ connections');
   }
 
-  // Check FAQ
+  // FAQ
   if (!article.faq || article.faq.length < 3) {
-    score -= 5;
-    issues.push('Need at least 3 FAQ entries');
+    score -= 3;
+    issues.push('Need at least 3 FAQs');
   }
 
-  // Check category
+  // Category validation
   const validCategories = ['polity', 'economy', 'environment', 'science', 'international', 'defence', 'art-culture'];
   if (!article.category || !validCategories.includes(article.category)) {
     score -= 5;
-    issues.push('Invalid or missing category');
+    issues.push('Invalid category');
   }
 
-  // Check tags
-  if (!article.tags || article.tags.length < 2) {
-    score -= 5;
-    issues.push('Need at least 2 tags');
+  // Tags
+  if (!article.tags || article.tags.length < 3) {
+    score -= 3;
+    issues.push('Need at least 3 tags');
   }
 
-  // Check key terms
-  if (!article.keyTerms || article.keyTerms.length === 0) {
-    score -= 5;
-    issues.push('No key terms identified');
+  // Key terms
+  if (!article.keyTerms || article.keyTerms.length < 2) {
+    score -= 3;
+    issues.push('Need at least 2 key terms');
   }
 
-  // Check exam relevance
+  // Exam relevance
   if (!article.examRelevance || article.examRelevance.length === 0) {
-    score -= 5;
+    score -= 3;
     issues.push('No exam relevance specified');
   }
 
-  // Content quality checks
+  // Check for robotic AI phrases
+  const lowerContent = plainText.toLowerCase();
+  let roboticCount = 0;
+  for (const phrase of ROBOTIC_PHRASES) {
+    if (lowerContent.includes(phrase)) {
+      roboticCount++;
+    }
+  }
+  if (roboticCount > 2) {
+    score -= roboticCount * 3;
+    issues.push(`Contains ${roboticCount} robotic AI phrases`);
+  }
+
+  // Check for placeholder values
   if (article.content.includes('undefined') || article.content.includes('null')) {
     score -= 10;
-    issues.push('Content contains placeholder values');
+    issues.push('Contains placeholder values');
+  }
+
+  // Social media content bonus/penalty
+  if (article.socialMedia?.twitter && article.socialMedia?.whatsapp) {
+    score = Math.min(100, score + 2);
   }
 
   return {
     score: Math.max(0, score),
-    passed: score >= 70,
+    passed: score >= 85,
     issues,
   };
 }

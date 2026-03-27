@@ -4,6 +4,7 @@ export interface IUser extends Document {
   email: string;
   name?: string;
   subscribedToNewsletter: boolean;
+  unsubscribedAt?: Date;
   preferences: {
     categories: string[];
     exams: string[];
@@ -16,6 +17,7 @@ const UserSchema = new Schema<IUser>(
     email: { type: String, required: true, unique: true, index: true },
     name: { type: String },
     subscribedToNewsletter: { type: Boolean, default: true },
+    unsubscribedAt: { type: Date },
     preferences: {
       categories: [{ type: String }],
       exams: [{ type: String }],

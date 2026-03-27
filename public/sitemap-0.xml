@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>https://govprep.ai/contact</loc><lastmod>2026-03-27T04:38:47.241Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://govprep.ai/about</loc><lastmod>2026-03-27T04:38:47.245Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://govprep.ai/disclaimer</loc><lastmod>2026-03-27T04:38:47.245Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://govprep.ai/privacy-policy</loc><lastmod>2026-03-27T04:38:47.245Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://govprep.ai/resources</loc><lastmod>2026-03-27T04:38:47.245Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://govprep.ai/terms</loc><lastmod>2026-03-27T04:38:47.245Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://govprep.ai/about</loc><lastmod>2026-03-27T05:18:55.125Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://govprep.ai/contact</loc><lastmod>2026-03-27T05:18:55.125Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://govprep.ai/disclaimer</loc><lastmod>2026-03-27T05:18:55.125Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://govprep.ai/privacy-policy</loc><lastmod>2026-03-27T05:18:55.125Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://govprep.ai/resources</loc><lastmod>2026-03-27T05:18:55.125Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://govprep.ai/terms</loc><lastmod>2026-03-27T05:18:55.125Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -63,25 +63,32 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-navy-500 via-navy-700 to-gray-900 py-16 text-white" aria-label="Hero">
+      <section className="bg-gradient-to-br from-[#0A0F2C] to-[#1a237e] py-16 sm:py-20 lg:py-24" aria-label="Hero">
         <div className="container-main text-center">
           <div className="mx-auto max-w-3xl">
             <span className="badge bg-saffron-500/20 text-saffron-300">AI-Powered Platform</span>
             <h1 className="mt-4 font-heading text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              Your Daily Dose of
-              <span className="block text-gradient bg-gradient-to-r from-saffron-400 via-white to-trigreen-400 bg-clip-text text-transparent">
+              <span className="text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>Your Daily Dose of</span>
+              <span className="block text-gradient-hero mt-2" style={{ filter: 'drop-shadow(0 2px 4px rgba(255,153,51,0.3))' }}>
                 Current Affairs
               </span>
             </h1>
-            <p className="mt-4 text-lg text-gray-300">
+            <p className="mt-4 text-base sm:text-lg" style={{ color: '#CBD5E1' }}>
               AI-curated, exam-focused current affairs for UPSC, SSC, Banking &amp; Railway aspirants. Updated 3 times daily.
             </p>
-            <p className="mt-2 text-sm text-gray-400">{todayFormatted}</p>
+            <p className="mt-2 text-sm" style={{ color: '#94A3B8' }}>{todayFormatted}</p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <Link href="/quiz" className="btn-primary text-base">
+              <Link
+                href="/quiz"
+                className="inline-flex items-center justify-center rounded-lg px-8 py-3.5 text-base font-semibold text-white transition-all hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:ring-offset-2"
+                style={{ backgroundColor: '#FF9933', boxShadow: '0 4px 14px rgba(255,153,51,0.4)' }}
+              >
                 Take Today&apos;s Quiz
               </Link>
-              <Link href="#todays-articles" className="btn-secondary border-white/30 text-white hover:bg-white/10">
+              <Link
+                href="#todays-articles"
+                className="inline-flex items-center justify-center rounded-lg border-2 border-white/30 bg-transparent px-8 py-3.5 text-base font-semibold text-white transition-all hover:border-white/60 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2"
+              >
                 Read Today&apos;s Analysis
               </Link>
             </div>

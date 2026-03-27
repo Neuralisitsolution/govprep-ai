@@ -93,6 +93,16 @@
     @apply bg-gradient-to-r from-saffron-500 via-navy-500 to-trigreen-500 bg-clip-text text-transparent;
   }
 
+  .text-gradient-hero {
+    background: linear-gradient(90deg, #FF9933, #FFD700, #FF9933);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: heroGradientShift 3s ease-in-out infinite;
+    text-shadow: none;
+  }
+
   .animate-fade-in {
     animation: fadeIn 0.5s ease-in-out;
   }
@@ -100,5 +110,11 @@
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes heroGradientShift {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
   }
 }

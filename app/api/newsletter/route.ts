@@ -24,14 +24,14 @@ export async function POST(request: NextRequest) {
       await existingUser.save();
       console.log(`[Newsletter] Re-subscribed: ${email}`);
 
-      // Send welcome email for re-subscribers too
+      // Send welcome email - await it so serverless doesn't kill the process
       console.log(`[Newsletter] Sending welcome email to: ${email}`);
-      sendWelcomeEmail(email, name || existingUser.name || '').then((success) => {
-        if (success) console.log(`[Newsletter] Welcome email SENT to: ${email}`);
-        else console.log(`[Newsletter] Welcome email FAILED for: ${email}`);
-      }).catch((err) => {
-        console.error(`[Newsletter] Welcome email ERROR for ${email}:`, err);
-      });
+      try {
+        const emailSent = await sendWelcomeEmail(email, name || existingUser.name || '');
+        console.log(`[Newsletter] Welcome email ${emailSent ? 'SENT' : 'FAILED'} for: ${email}`);
+      } catch (emailErr) {
+        console.error(`[Newsletter] Welcome email ERROR for ${email}:`, emailErr);
+      }
 
       return NextResponse.json({ message: 'Successfully re-subscribed to newsletter' });
     }
@@ -44,14 +44,15 @@ export async function POST(request: NextRequest) {
     });
     console.log(`[Newsletter] New subscriber saved: ${email} (name: ${name || 'not provided'})`);
 
-    // Send welcome email immediately after save - don't await to avoid blocking response
+    // Send welcome email - MUST await in serverless environment
     console.log(`[Newsletter] Sending welcome email to: ${email}`);
-    sendWelcomeEmail(email, name || '').then((success) => {
-      if (success) console.log(`[Newsletter] Welcome email SENT successfully to: ${email}`);
-      else console.log(`[Newsletter] Welcome email FAILED for: ${email}`);
-    }).catch((err) => {
-      console.error(`[Newsletter] Welcome email ERROR for ${email}:`, err);
-    });
+    try {
+      const emailSent = await sendWelcomeEmail(email, name || '');
+      console.log(`[Newsletter] Welcome email ${emailSent ? 'SENT successfully' : 'FAILED'} for: ${email}`);
+    } catch (emailErr) {
+      console.error(`[Newsletter] Welcome email ERROR for ${email}:`, emailErr);
+      // Don't fail the subscription if email fails
+    }
 
     return NextResponse.json({ message: 'Successfully subscribed to newsletter' });
   } catch (error) {
